@@ -35,10 +35,6 @@ in the dyad model:
   and the EnKBF/EnKBS on the same path, then reproduces the same
   ACI, and CIR diagnostics for both methods.
 
-Output figures: truth time series, CIR curve, and ACI curve over
-time. These are the panels combined into the dyad ACI/CIR figure in the
-paper.
-
 - `rmse.m` — Generates the truth path, runs the analytic
   CGNS filter/smoother once for the optimal-RMSE baseline, then loops
   `run_enkf_enks_dyad` over the ensemble sizes
@@ -74,15 +70,15 @@ The script:
 
 ### `model discovery/` — Lorenz-84 model discovery
 
-Driver script: `L84.mlx`. Helpers in this folder:
+Driver script: `L84.mlx`. 
+
+Helpers in this folder:
 
 - `L84_EnKBS.m` — EnKBF + EnKBS for the hidden $x$ component, with one
   trajectory drawn from the smoother as the conditional sample.
-- `L84_CGNS_SmootherSampling.m` — analytic conditional Gaussian
-  filter/smoother + one conditional sample. Used as the EnKBS-free
-  baseline.
+- `L84_CGNS_SmootherSampling.m` — CGNS filter/smoother + one conditional sample.
 - `L84_theta_from_truth.m` — encodes the true Lorenz-84 system in the
-  36-dimensional library coefficient vector `Theta_truth`. Used to grade
+  36-dimensional library coefficient vector `Theta_truth`. Used to evaluate
   the discovered model.
 - `L84_sim_theta_same_noise.m` — re-simulates the Lorenz-84 system from
   any candidate `Theta` using the same Brownian path as the truth, so
